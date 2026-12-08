@@ -2,6 +2,6 @@
 
 module Sass
   module Embedded
-    VERSION = '1.108.2'
+    VERSION = '1.109.0'
   end
 end
