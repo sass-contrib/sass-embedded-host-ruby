@@ -30,7 +30,7 @@ RSpec.describe Sass do
 
         it "doesn't take its syntax from the URL's extension" do
           # Shouldn't parse the file as the indented syntax.
-          expect(described_class.compile_string('a {b: c}', url: 'file:///foo.sass').css)
+          expect(described_class.compile_string('a {b: c}', url: 'asdf:///foo.sass').css)
             .to eq("a {\n  b: c;\n}")
         end
       end
@@ -42,7 +42,7 @@ RSpec.describe Sass do
         end
 
         it 'contains the URL if one is passed' do
-          url = 'file:///foo.scss'
+          url = 'asdf:///foo.scss'
           expect(described_class.compile_string('a {b: c}', url:).loaded_urls)
             .to eq([url])
         end

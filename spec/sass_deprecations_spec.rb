@@ -8,8 +8,8 @@ RSpec.describe Sass do
     it 'is not emitted when deprecation silenced without a list' do
       stdio = capture_stdio do
         described_class.compile_string(
-          'a { $b: c !global; }',
-          silence_deprecations: 'new-global'
+          'a { $b: if(true, c, d); }',
+          silence_deprecations: 'if-function'
         )
       end
       expect(stdio.err).to be_empty
@@ -18,8 +18,8 @@ RSpec.describe Sass do
     it 'is not emitted when deprecation id silenced' do
       stdio = capture_stdio do
         described_class.compile_string(
-          'a { $b: c !global; }',
-          silence_deprecations: ['new-global']
+          'a { $b: if(true, c, d); }',
+          silence_deprecations: ['if-function']
         )
       end
       expect(stdio.err).to be_empty
@@ -28,14 +28,14 @@ RSpec.describe Sass do
     it 'is emitted for an excluded fatal deprecation' do
       fn = double
       allow(fn).to receive(:call) { |_message, options|
-        expect(options.deprecation_type).to eq('new-global')
+        expect(options.deprecation_type).to eq('if-function')
       }
 
       described_class.compile_string(
-        'a { $b: c !global; }',
+        'a { $b: if(true, c, d); }',
         fatal_deprecations: {
           include: '1.105.0',
-          exclude: 'new-global'
+          exclude: 'if-function'
         },
         logger: {
           warn: fn
@@ -50,8 +50,8 @@ RSpec.describe Sass do
     it 'is thrown when deprecation id made fatal' do
       expect do
         described_class.compile_string(
-          'a { $b: c !global; }',
-          fatal_deprecations: ['new-global']
+          '@import "other"',
+          fatal_deprecations: ['import']
         )
       end.to raise_sass_compile_error
     end
@@ -59,8 +59,8 @@ RSpec.describe Sass do
     it 'is thrown when version made fatal' do
       expect do
         described_class.compile_string(
-          'a { $b: c !global; }',
-          fatal_deprecations: ['1.17.2']
+          '@import "other"',
+          fatal_deprecations: ['1.80.0']
         )
       end.to raise_sass_compile_error
     end
