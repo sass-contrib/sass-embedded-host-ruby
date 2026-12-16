@@ -207,28 +207,6 @@ module Sass
         space_set_explictly = !options[:space].nil?
         space = space_set_explictly ? Space.from_name(options[:space]) : _space
 
-        if legacy? && !space_set_explictly
-          case options
-          in { whiteness: _ } | { blackness: _ }
-            space = Space::HWB
-          in { saturation: _ } | { lightness: _ }
-            space = Space::HSL
-          in { hue: _ }
-            space = if _space == Space::HWB
-                      Space::HWB
-                    else
-                      Space::HSL
-                    end
-          in { red: _ } | { blue: _ } | { green: _ }
-            space = Space::RGB
-          else
-          end
-
-          if space != _space
-            # deprecated
-          end
-        end
-
         keys = _assert_options(space, options)
 
         color = _to_space(space)
@@ -264,54 +242,6 @@ module Sass
       # @return [::Boolean]
       def legacy?
         _space.legacy?
-      end
-
-      # @deprecated
-      # @return [Numeric]
-      def red
-        _to_space(Space::RGB).channel('red').round
-      end
-
-      # @deprecated
-      # @return [Numeric]
-      def green
-        _to_space(Space::RGB).channel('green').round
-      end
-
-      # @deprecated
-      # @return [Numeric]
-      def blue
-        _to_space(Space::RGB).channel('blue').round
-      end
-
-      # @deprecated
-      # @return [Numeric]
-      def hue
-        _to_space(Space::HSL).channel('hue')
-      end
-
-      # @deprecated
-      # @return [Numeric]
-      def saturation
-        _to_space(Space::HSL).channel('saturation')
-      end
-
-      # @deprecated
-      # @return [Numeric]
-      def lightness
-        _to_space(Space::HSL).channel('lightness')
-      end
-
-      # @deprecated
-      # @return [Numeric]
-      def whiteness
-        _to_space(Space::HWB).channel('whiteness')
-      end
-
-      # @deprecated
-      # @return [Numeric]
-      def blackness
-        _to_space(Space::HWB).channel('blackness')
       end
 
       # @return [::Boolean]

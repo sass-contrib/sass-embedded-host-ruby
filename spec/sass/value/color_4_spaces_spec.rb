@@ -73,9 +73,23 @@ describe Sass::Value::Color do
           end
         end
 
-        it 'throws on invalid alpha' do
-          expect { space.constructor(*space.pink, -1) }.to raise_error(Sass::ScriptError)
-          expect { space.constructor(*space.pink, 1.1) }.to raise_error(Sass::ScriptError)
+        describe 'alpha' do
+          it 'throws on invalid' do
+            expect { space.constructor(*space.pink, -1) }.to raise_error(Sass::ScriptError)
+            expect { space.constructor(*space.pink, 1.1) }.to raise_error(Sass::ScriptError)
+          end
+
+          it 'treats nil as missing' do
+            color = space.constructor(*space.pink, nil)
+            expect(color.alpha).to eq(0)
+            expect(color.channel_missing?('alpha')).to be(true)
+          end
+
+          it 'treats undefined as 1' do
+            color = space.constructor(*space.pink)
+            expect(color.alpha).to eq(1)
+            expect(color.channel_missing?('alpha')).to be(false)
+          end
         end
 
         it "returns name for #{space.name}" do
