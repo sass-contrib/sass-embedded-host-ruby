@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "sass": "1.109.0"
+    "sass": "2.0.0"
   },
   "allowScripts": {
     "@parcel/watcher": true
